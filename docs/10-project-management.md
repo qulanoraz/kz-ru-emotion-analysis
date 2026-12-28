@@ -319,3 +319,65 @@ The submission deadline set by the supervisor is **22.10.2026**, so the plan was
 |---|---|---|
 | 1.0 | 20.10.2026 | Initial backlog (46 issues), roadmap, risk register, commit plan for pre-defense-1 |
 | 1.1 | 22.10.2026 | Submission moved to 22.10 by the supervisor (SFB-01.2); task IDs aligned with YouTrack (DIP-1 instead of DIP-01); real start dates and states at submission; actual PR sequence (§10.9.3) |
+| 1.2 | 27.12.2026 | Capstone plan for Weeks 4–10 with PERT estimates and a quantitative risk register (§10.12); issue DIP-47 added |
+
+## 10.12 Capstone plan and risk register (PA2, 27.12.2026)
+
+For Weeks 4–10 of the Capstone course this section **replaces the dates of §10.6** for the listed issues and **replaces the risk register of §10.8**. It is generated from `scripts/capstone_plan.py`; machine-readable versions: `docs/pm/capstone-backlog.csv`, `docs/pm/risk-register.csv`. Calendar dates assume that Week 2 ended on 20.12.2026.
+
+### 10.12.1 Prioritised backlog with effort
+
+PERT = (O + 4L + P) / 6. Capacity: 15 h per person per week.
+
+| Owner | Prio | Issue | Task | O / L / P, h | PERT, h | Weeks | Depends on | Requirements |
+|---|---|---|---|---|---|---|---|---|
+| Nurgaly | 1 | DIP-22a | Calibration round (100 texts), guidelines v1 | 3 / 5 / 8 | 5.2 | 4–4 | — | MLR-02 |
+| Nurgaly | 2 | DIP-20 | Sampling and anonymisation pipeline | 3 / 5 / 9 | 5.3 | 4–4 | — | MLR-08 |
+| Nurgaly | 3 | DIP-4a | Interviews INT-02, INT-04 | 2 / 3 / 5 | 3.2 | 4–5 | — | H1-H5 |
+| Nurgaly | 4 | DIP-22b | Annotate 3,000 kk / mixed texts | 17 / 21 / 32 | 22.2 | 5–6 | DIP-20, DIP-22a | MLR-02 |
+| Nurgaly | 5 | DIP-21 | Language ID to AC-02.3 target, normaliser | 3 / 5 / 9 | 5.3 | 5–6 | DIP-20 | FR-02, FR-23 |
+| Nurgaly | 6 | DIP-24 | Splits, frozen test set | 1 / 2 / 4 | 2.2 | 6–6 | DIP-22b | MLR-03, MLR-04 |
+| Nurgaly | 7 | DIP-25 | TF-IDF and mBERT baselines, report generator | 6 / 9 / 14 | 9.3 | 7–7 | DIP-24 | MLR-05 |
+| Nurgaly | 8 | DIP-28 | Fine-tune XLM-R-base, 3 seeds | 8 / 12 / 21 | 12.8 | 7–8 | DIP-24 | MLR-01, MLR-06 |
+| Nurgaly | 9 | DIP-26 | INT8 export, real model in the ML service | 4 / 6 / 11 | 6.5 | 8–8 | DIP-28 | FR-01, FR-03, NFR-01 |
+| Nurgaly | 10 | DIP-42 | Final evaluation, error analysis, model card | 5 / 7 / 11 | 7.3 | 9–9 | DIP-25, DIP-26 | MLR-05, NFR-17 |
+| Nurgaly | 11 | DIP-47a | Course reports, supervisor reviews (ML) | 4 / 6 / 9 | 6.2 | 4–10 | — | - |
+| Nurgaly | 12 | DIP-43a | Usability sessions, final fixes (ML) | 4 / 6 / 10 | 6.3 | 10–10 | DIP-37 | NFR-13 |
+| Ulan | 1 | DIP-4b | Interviews INT-01, INT-03, INT-05 | 3 / 5 / 8 | 5.2 | 4–5 | — | H1-H5 |
+| Ulan | 2 | DIP-30 | Database schema and migration | 3 / 5 / 8 | 5.2 | 4–4 | — | FR-05, FR-08 |
+| Ulan | 3 | DIP-31 | API skeleton, errors, /analyze, /health | 6 / 9 / 14 | 9.3 | 4–5 | DIP-30 | FR-01, FR-04, FR-18 |
+| Ulan | 4 | DIP-22c | Second annotator (100 + 450 texts) | 3 / 4 / 6 | 4.2 | 4–6 | DIP-20 | MLR-02 |
+| Ulan | 5 | DIP-32 | Batch upload and file parser | 5 / 7 / 12 | 7.5 | 5–5 | DIP-31 | FR-05 |
+| Ulan | 6 | DIP-33 | Celery worker, states, retries | 7 / 11 / 19 | 11.7 | 6–6 | DIP-32 | FR-07, NFR-05 |
+| Ulan | 7 | DIP-34 | Results and statistics endpoints | 4 / 6 / 10 | 6.3 | 7–7 | DIP-33 | FR-08, FR-09 |
+| Ulan | 8 | DIP-35 | API keys and login | 4 / 6 / 10 | 6.3 | 8–8 | DIP-31 | FR-14, FR-15 |
+| Ulan | 9 | DIP-37 | Web UI: upload, progress, dashboard, table | 12 / 16 / 27 | 17.2 | 7–9 | DIP-34 | FR-11, NFR-14 |
+| Ulan | 10 | DIP-38 | CSV export | 1 / 2 / 4 | 2.2 | 9–9 | DIP-34 | FR-12 |
+| Ulan | 11 | DIP-39 | Docker Compose, Nginx, CI | 4 / 6 / 10 | 6.3 | 9–9 | DIP-33 | NFR-07, NFR-10-12 |
+| Ulan | 12 | DIP-40 | Load tests, fixes | 3 / 5 / 9 | 5.3 | 10–10 | DIP-26, DIP-39 | NFR-01-03 |
+| Ulan | 13 | DIP-43b | Usability sessions, release | 3 / 4 / 7 | 4.3 | 10–10 | DIP-37 | NFR-13 |
+| Ulan | 14 | DIP-47b | Course reports, board, supervisor log | 4 / 6 / 9 | 6.2 | 4–10 | — | - |
+
+**Total:** Nurgaly 92 h (SD 4.5), Ulan 97 h (SD 4.5); capacity 105 h each.
+
+### 10.12.2 Risk register
+
+Probability 1–5 corresponds to 5 / 15 / 35 / 60 / 85 %. Cost = lost hours × 2,500 KZT (planning assumption) + direct cost. Expected value = probability × cost.
+
+| ID | Category | Risk | P | I | Score | Cost, KZT | Expected, KZT | Owner | Strategy | Response | Trigger |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| R1 | Data | Fewer than 3,000 emotion-labelled kk/mixed texts, rare classes (fear, surprise) almost empty | 4 | 5 | 20 | 62,500 | 37,500 | Nurgaly | Mitigate | Pool enriched by keywords and low ratings; weekly count; fallback: 4 classes after supervisor approval | < 1,500 texts by 12.01 |
+| R2 | Data | Inter-annotator agreement κ < 0.60 | 3 | 4 | 12 | 30,000 | 10,500 | Nurgaly | Mitigate | Calibration round before bulk labelling; adjudication; merge inseparable classes | κ < 0.50 on calibration |
+| R3 | ML | XLM-R does not beat TF-IDF on the mixed slice | 3 | 4 | 12 | 35,000 | 12,250 | Nurgaly | Mitigate / accept | At least 200 mixed test texts; mDeBERTa run; honest negative result is reported | pilot ΔF1 ≤ 0 |
+| R5 | Evidence | Interviews are not held, H1-H5 stay assumptions | 4 | 3 | 12 | 20,000 | 12,000 | Ulan | Mitigate | 20-minute online format; alumni and internship contacts; data analysis as second evidence | < 2 interviews by 10.01 |
+| R15 | ML | Weaker quality on Kazakh typed without Kazakh letters | 4 | 3 | 12 | 25,000 | 15,000 | Nurgaly | Mitigate / accept | At least 20 % of such texts in the corpus; separate test slice; folding only as a feature (ADR-06) | slice gap > 0.05 |
+| R16 | Schedule | Holidays and exam period reduce capacity, MVP is late | 3 | 4 | 12 | 50,000 | 17,500 | Ulan | Mitigate | Critical tasks first; Celery -> BackgroundTasks fallback; UI limited to 3 screens | < 60 % of sprint done |
+| R9 | Team | A member is unavailable for more than one week | 2 | 5 | 10 | 75,000 | 11,250 | Ulan | Mitigate | Cross-review of every PR; drop Should items first; other member takes Must tasks | two missed syncs |
+| R4 | Financial | Free GPU quota is not enough, paid GPU units are needed | 3 | 3 | 9 | 23,688 | 8,291 | Nurgaly | Accept with budget | University GPU first, then Kaggle / Colab free; cap of 3 Colab packs (3 x 100 units, $9.99 each) | no GPU run by 18.01 |
+| R6 | Schedule | Backend and ML service do not fit together | 2 | 4 | 8 | 30,000 | 4,500 | Ulan | Mitigate | Stub with the real contract already runs (PoC); contract tests in CI | contract test fails |
+| R10 | Legal | Personal data in texts, or source terms forbid reuse | 2 | 4 | 8 | 35,000 | 5,250 | Nurgaly | Avoid | Only licensed corpora; masking before annotation; no raw data in Git; supervisor confirms legal list | IIN or phone found in sample |
+| R18 | Financial | Paid annotators are needed to reach the corpus size | 2 | 3 | 6 | 55,000 | 8,250 | Nurgaly | Avoid | Own annotation first; buy at most 1,500 labels (planning price 30 KZT per label) | R1 trigger fires |
+| R17 | Financial | Demo server (4 vCPU, 16 GB) has to be rented for 2 months | 2 | 2 | 4 | 67,500 | 10,125 | Ulan | Avoid | Demo on own laptop with Docker; university server as second option; rent only for load tests | laptop < 16 GB RAM |
+| R7 | Technical | CPU latency of XLM-R breaks NFR-01 / NFR-02 | 1 | 3 | 3 | 25,000 | 1,250 | Nurgaly | Mitigated by PoC | INT8 export (ADR-05); check accuracy loss ≤ 0.01 Macro-F1; fallback distilled model | p95 > 800 ms |
+
+**Expected cost of all risks:** 153,666 KZT, of which direct money about 20,541 KZT.

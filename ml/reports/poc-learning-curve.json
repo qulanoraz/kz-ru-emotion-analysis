@@ -1,0 +1,290 @@
+{
+ "task": "PROXY: binary polarity, KazSAnDRA",
+ "train_available": 131386,
+ "test": 16205,
+ "test_no_kazakh_letters": 2928,
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "majority_macro_f1": 0.452,
+ "curve": [
+  {
+   "pool": "all_spelling",
+   "n": 300,
+   "features": "raw",
+   "all": 0.682,
+   "all_sd": 0.009,
+   "standard": 0.687,
+   "standard_sd": 0.008,
+   "no_kazakh_letters": 0.656,
+   "no_kazakh_letters_sd": 0.023
+  },
+  {
+   "pool": "all_spelling",
+   "n": 300,
+   "features": "folded",
+   "all": 0.685,
+   "all_sd": 0.009,
+   "standard": 0.69,
+   "standard_sd": 0.01,
+   "no_kazakh_letters": 0.662,
+   "no_kazakh_letters_sd": 0.016
+  },
+  {
+   "pool": "all_spelling",
+   "n": 1000,
+   "features": "raw",
+   "all": 0.715,
+   "all_sd": 0.01,
+   "standard": 0.724,
+   "standard_sd": 0.012,
+   "no_kazakh_letters": 0.679,
+   "no_kazakh_letters_sd": 0.013
+  },
+  {
+   "pool": "all_spelling",
+   "n": 1000,
+   "features": "folded",
+   "all": 0.721,
+   "all_sd": 0.011,
+   "standard": 0.727,
+   "standard_sd": 0.01,
+   "no_kazakh_letters": 0.691,
+   "no_kazakh_letters_sd": 0.016
+  },
+  {
+   "pool": "all_spelling",
+   "n": 3000,
+   "features": "raw",
+   "all": 0.741,
+   "all_sd": 0.005,
+   "standard": 0.748,
+   "standard_sd": 0.007,
+   "no_kazakh_letters": 0.711,
+   "no_kazakh_letters_sd": 0.005
+  },
+  {
+   "pool": "all_spelling",
+   "n": 3000,
+   "features": "folded",
+   "all": 0.74,
+   "all_sd": 0.007,
+   "standard": 0.747,
+   "standard_sd": 0.008,
+   "no_kazakh_letters": 0.712,
+   "no_kazakh_letters_sd": 0.011
+  },
+  {
+   "pool": "all_spelling",
+   "n": 10000,
+   "features": "raw",
+   "all": 0.757,
+   "all_sd": 0.003,
+   "standard": 0.763,
+   "standard_sd": 0.003,
+   "no_kazakh_letters": 0.73,
+   "no_kazakh_letters_sd": 0.007
+  },
+  {
+   "pool": "all_spelling",
+   "n": 10000,
+   "features": "folded",
+   "all": 0.759,
+   "all_sd": 0.002,
+   "standard": 0.762,
+   "standard_sd": 0.004,
+   "no_kazakh_letters": 0.74,
+   "no_kazakh_letters_sd": 0.009
+  },
+  {
+   "pool": "all_spelling",
+   "n": 30000,
+   "features": "raw",
+   "all": 0.766,
+   "all_sd": 0.002,
+   "standard": 0.773,
+   "standard_sd": 0.002,
+   "no_kazakh_letters": 0.737,
+   "no_kazakh_letters_sd": 0.01
+  },
+  {
+   "pool": "all_spelling",
+   "n": 30000,
+   "features": "folded",
+   "all": 0.769,
+   "all_sd": 0.001,
+   "standard": 0.774,
+   "standard_sd": 0.002,
+   "no_kazakh_letters": 0.744,
+   "no_kazakh_letters_sd": 0.007
+  },
+  {
+   "pool": "standard_only",
+   "n": 300,
+   "features": "raw",
+   "all": 0.675,
+   "all_sd": 0.014,
+   "standard": 0.683,
+   "standard_sd": 0.016,
+   "no_kazakh_letters": 0.642,
+   "no_kazakh_letters_sd": 0.017
+  },
+  {
+   "pool": "standard_only",
+   "n": 300,
+   "features": "folded",
+   "all": 0.68,
+   "all_sd": 0.014,
+   "standard": 0.686,
+   "standard_sd": 0.013,
+   "no_kazakh_letters": 0.655,
+   "no_kazakh_letters_sd": 0.016
+  },
+  {
+   "pool": "standard_only",
+   "n": 1000,
+   "features": "raw",
+   "all": 0.726,
+   "all_sd": 0.005,
+   "standard": 0.736,
+   "standard_sd": 0.007,
+   "no_kazakh_letters": 0.683,
+   "no_kazakh_letters_sd": 0.014
+  },
+  {
+   "pool": "standard_only",
+   "n": 1000,
+   "features": "folded",
+   "all": 0.729,
+   "all_sd": 0.006,
+   "standard": 0.737,
+   "standard_sd": 0.006,
+   "no_kazakh_letters": 0.698,
+   "no_kazakh_letters_sd": 0.01
+  },
+  {
+   "pool": "standard_only",
+   "n": 3000,
+   "features": "raw",
+   "all": 0.743,
+   "all_sd": 0.006,
+   "standard": 0.751,
+   "standard_sd": 0.006,
+   "no_kazakh_letters": 0.708,
+   "no_kazakh_letters_sd": 0.012
+  },
+  {
+   "pool": "standard_only",
+   "n": 3000,
+   "features": "folded",
+   "all": 0.745,
+   "all_sd": 0.005,
+   "standard": 0.751,
+   "standard_sd": 0.005,
+   "no_kazakh_letters": 0.719,
+   "no_kazakh_letters_sd": 0.01
+  },
+  {
+   "pool": "standard_only",
+   "n": 10000,
+   "features": "raw",
+   "all": 0.754,
+   "all_sd": 0.004,
+   "standard": 0.761,
+   "standard_sd": 0.006,
+   "no_kazakh_letters": 0.725,
+   "no_kazakh_letters_sd": 0.008
+  },
+  {
+   "pool": "standard_only",
+   "n": 10000,
+   "features": "folded",
+   "all": 0.758,
+   "all_sd": 0.005,
+   "standard": 0.762,
+   "standard_sd": 0.005,
+   "no_kazakh_letters": 0.737,
+   "no_kazakh_letters_sd": 0.007
+  },
+  {
+   "pool": "standard_only",
+   "n": 30000,
+   "features": "raw",
+   "all": 0.764,
+   "all_sd": 0.003,
+   "standard": 0.773,
+   "standard_sd": 0.003,
+   "no_kazakh_letters": 0.727,
+   "no_kazakh_letters_sd": 0.005
+  },
+  {
+   "pool": "standard_only",
+   "n": 30000,
+   "features": "folded",
+   "all": 0.765,
+   "all_sd": 0.005,
+   "standard": 0.772,
+   "standard_sd": 0.006,
+   "no_kazakh_letters": 0.735,
+   "no_kazakh_letters_sd": 0.006
+  }
+ ],
+ "bootstrap": {
+  "all_spelling": {
+   "all": {
+    "delta": -0.0,
+    "ci95": [
+     -0.0046,
+     0.0046
+    ],
+    "p": 0.978
+   },
+   "standard": {
+    "delta": -0.0028,
+    "ci95": [
+     -0.0077,
+     0.0023
+    ],
+    "p": 0.294
+   },
+   "no_kazakh_letters": {
+    "delta": 0.0104,
+    "ci95": [
+     -0.0017,
+     0.0221
+    ],
+    "p": 0.095
+   }
+  },
+  "standard_only": {
+   "all": {
+    "delta": 0.0025,
+    "ci95": [
+     -0.0019,
+     0.0069
+    ],
+    "p": 0.251
+   },
+   "standard": {
+    "delta": 0.0013,
+    "ci95": [
+     -0.0031,
+     0.0059
+    ],
+    "p": 0.585
+   },
+   "no_kazakh_letters": {
+    "delta": 0.0072,
+    "ci95": [
+     -0.0055,
+     0.0196
+    ],
+    "p": 0.256
+   }
+  }
+ }
+}

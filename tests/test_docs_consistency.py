@@ -57,3 +57,9 @@ def test_backlog_generator_checks_pass():
     result = subprocess.run([sys.executable, str(ROOT / "scripts" / "backlog.py"), "--check"],
                             capture_output=True, text=True)
     assert result.returncode == 0, result.stdout + result.stderr
+
+
+def test_capstone_plan_is_feasible():
+    result = subprocess.run([sys.executable, str(ROOT / "scripts" / "capstone_plan.py"), "--check"],
+                            capture_output=True, text=True)
+    assert result.returncode == 0, result.stdout + result.stderr

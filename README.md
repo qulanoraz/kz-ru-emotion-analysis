@@ -12,8 +12,8 @@
 | **Team** | Nurgaly Ashkenov — ML/NLP Engineer · Ulan Orazbek — Backend Developer & System Integrator |
 | **Issue tracker** | YouTrack project `DIP` — https://kz-ru-emotion.youtrack.cloud/projects/DIP |
 | **Repository** | https://github.com/qulanoraz/kz-ru-emotion-analysis |
-| **Current milestone** | Pre-defense 1 (probationary period 1) — materials submitted 22 October 2026, pre-defense 24 October 2026; tag **`prob-period-1`** (alias `pre-defense-1`, same commit) |
-| **Status** | Analysis & design phase — all 11 artefacts in draft v1.0; first supervisor review held (SFB-01); user interviews and public-data analysis in progress; no application code yet |
+| **Current milestone** | Capstone PA2: plan, requirements, design, proof of concept (tag `pa2`) |
+| **Status** | Analysis and design done; proof of concept of the ML service runs with a stub classifier and automated tests; emotion corpus, trained model, backend and UI are not implemented yet |
 
 ---
 
@@ -95,6 +95,9 @@ There is no accessible, evaluated software solution that automatically identifie
 | 9 | Verification and evaluation plan | [`docs/09-verification-plan.md`](docs/09-verification-plan.md) | Draft v1.0 |
 | 10 | Project management and risks | [`docs/10-project-management.md`](docs/10-project-management.md) | Draft v1.0 |
 | 11 | Supervisor feedback log | [`docs/11-supervisor-feedback.md`](docs/11-supervisor-feedback.md) | v1.1 — SFB-01 (21.10.2026) logged |
+| 12 | Standards and national requirements check | [`docs/12-standards-check.md`](docs/12-standards-check.md) | v1.0 |
+| — | Architecture decision records | [`docs/adr/`](docs/adr/) | ADR-01, -02, -05, -06 |
+| — | Proof of concept report | [`ml/reports/poc-report.md`](ml/reports/poc-report.md) | v1.0 |
 
 ## 3. Repository structure
 
@@ -210,9 +213,25 @@ flowchart LR
 
 ## 5. Getting started
 
-### 5.1 What can be run and tested now (pre-defense-1)
+### 5.1 What can be run and tested now
 
-There is no application code yet; the runnable parts are the documentation tooling and the contract test. Requirements: Python 3.11+, Java 11+ and Graphviz (only for diagrams).
+**Proof of concept (PA2)** - ML service with normaliser, language ID and a keyword stub:
+
+```bash
+pip install -r requirements-dev.txt -r ml-service/requirements-poc.txt
+pytest                                               # all tests, no data download needed
+cd ml-service && uvicorn app.main:app --port 8001    # open http://localhost:8001/docs
+```
+
+Experiments E1-E2 (real Kazakh reviews, about 5 min) and E3 (CPU latency of XLM-R-base, needs 8 GB RAM):
+
+```bash
+git clone --depth 1 https://github.com/IS2AI/KazSAnDRA ml/data/raw/KazSAnDRA
+cd ml && python -m src.poc.experiment
+pip install torch transformers onnx onnxscript onnxruntime && python -m src.poc.latency
+```
+
+**Documentation tooling.** Requirements: Python 3.11+, Java 11+ and Graphviz (only for diagrams).
 
 ```bash
 git clone https://github.com/qulanoraz/kz-ru-emotion-analysis && cd kz-ru-emotion-analysis

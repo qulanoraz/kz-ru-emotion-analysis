@@ -14,6 +14,7 @@ Editable sources live in `src/` (PlantUML). Rendered images in `export/` are gen
 | `08-batch-states.puml` | State machine: batch lifecycle | DOC-07 §7.7 |
 | `09-deployment.puml` | C4 Deployment | DOC-07 §7.10 |
 | `10-ml-pipeline.puml` | Activity: offline ML pipeline | DOC-07 §7.11 |
+| `pa2/V1…V6` | Print versions of context, use case, component, batch sequence, ER, deployment | Capstone PA2 report |
 
 ## Rendering
 

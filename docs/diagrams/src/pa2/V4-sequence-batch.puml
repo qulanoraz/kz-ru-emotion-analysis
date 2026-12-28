@@ -1,0 +1,31 @@
+@startuml V4-sequence-batch
+' PA2 view V4 — batch analysis with retry (overview of D8)
+!include style.iuml
+skinparam ParticipantPadding 6
+skinparam BoxPadding 4
+hide footbox
+actor Analyst as A
+participant "Backend API" as API
+queue Redis as Q
+participant "Batch worker" as W
+participant "ML service" as ML
+database PostgreSQL as DB
+A -> API : POST /batches (file)
+API -> DB : batch: queued
+API -> Q : enqueue(batch_id)
+API --> A : 202 + batch_id
+Q -> W : job
+W -> DB : status: processing
+loop each chunk of 64 texts
+  W -> ML : POST /predict
+  alt answer received
+    ML --> W : emotion, language, probabilities
+    W -> DB : INSERT ... ON CONFLICT DO NOTHING
+  else timeout or error (max 3 retries)
+    W -> ML : retry the same chunk
+  end
+end
+W -> DB : batch_stats, status: completed
+A -> API : GET /batches/{id} every 3 s
+API --> A : progress, then dashboard data
+@enduml

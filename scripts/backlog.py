@@ -162,6 +162,11 @@ T = [
 (46, "Final defense preparation and release", "Task", B, "final-defense", "2027-05-17", "2027-06-06", "To Do", "Critical", "40,42,43,44,45", "—",
  "Presentation, demo video, tag final-defense", "Demo on clean deployment rehearsed; tag pushed",
  "final-release", "DIP-46: update README with final results and demo instructions"),
+# ---------------- Capstone course (detailed plan: scripts/capstone_plan.py, DOC-10 §10.12) ----------------
+(47, "Capstone PA2 package: plan, SRS update, ADRs, PoC report", "Docs", B, "pre-defense-2", "2026-12-21", "2027-01-03", "In Progress", "Critical", "9,10,14,15", "DOC-06, DOC-07, DOC-10, DOC-12",
+ "docs/capstone/PA2 report, docs/adr/, docs/12-standards-check.md, capstone plan and risk register, PoC with tests",
+ "All PA2 sections present in ≤ 10 pages; pytest green; tag pa2 on main",
+ "capstone-pa2", "DIP-47: add Capstone PA2 package"),
 ]
 
 FIELDS = ["id", "title", "type", "owner", "milestone", "start", "due", "status", "priority",
@@ -193,7 +198,7 @@ if "--check" in sys.argv:          # used by tests/CI: validate only, write noth
 # ---- CSV for YouTrack ----
 pm = ROOT / "docs" / "pm"; pm.mkdir(parents=True, exist_ok=True)
 with open(pm / "backlog.csv", "w", newline="", encoding="utf-8-sig") as f:
-    w = csv.writer(f)
+    w = csv.writer(f, lineterminator="\n")
     w.writerow(["Issue ID", "Summary", "Type", "Assignee", "Fix versions", "Start date", "Due date",
                 "State", "Priority", "Depends on", "Requirements", "Expected result",
                 "Acceptance criteria", "Branch", "Commit example"])

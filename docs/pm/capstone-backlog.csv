@@ -1,0 +1,27 @@
+﻿Owner,Priority,Issue,Task,Optimistic h,Likely h,Pessimistic h,PERT h,SD h,Start week,End week,Depends on,Requirements,Result
+Nurgaly,1,DIP-22a,"Calibration round (100 texts), guidelines v1",3,5,8,5.2,0.8,4,4,,MLR-02,κ on calibration
+Nurgaly,2,DIP-20,Sampling and anonymisation pipeline,3,5,9,5.3,1.0,4,4,,MLR-08,"pool of 3,000+ texts"
+Nurgaly,3,DIP-4a,"Interviews INT-02, INT-04",2,3,5,3.2,0.5,4,5,,H1-H5,anonymised notes
+Nurgaly,4,DIP-22b,"Annotate 3,000 kk / mixed texts",17,21,32,22.2,2.5,5,6,"DIP-20,DIP-22a",MLR-02,"corpus v1, κ report"
+Nurgaly,5,DIP-21,"Language ID to AC-02.3 target, normaliser",3,5,9,5.3,1.0,5,6,DIP-20,"FR-02, FR-23",TC-ML-07 passes
+Nurgaly,6,DIP-24,"Splits, frozen test set",1,2,4,2.2,0.5,6,6,DIP-22b,"MLR-03, MLR-04",SHA-256 of test set
+Nurgaly,7,DIP-25,"TF-IDF and mBERT baselines, report generator",6,9,14,9.3,1.3,7,7,DIP-24,MLR-05,per-slice tables
+Nurgaly,8,DIP-28,"Fine-tune XLM-R-base, 3 seeds",8,12,21,12.8,2.2,7,8,DIP-24,"MLR-01, MLR-06",model v0.1.0
+Nurgaly,9,DIP-26,"INT8 export, real model in the ML service",4,6,11,6.5,1.2,8,8,DIP-28,"FR-01, FR-03, NFR-01",stub replaced
+Nurgaly,10,DIP-42,"Final evaluation, error analysis, model card",5,7,11,7.3,1.0,9,9,"DIP-25,DIP-26","MLR-05, NFR-17",evaluation report
+Nurgaly,11,DIP-47a,"Course reports, supervisor reviews (ML)",4,6,9,6.2,0.8,4,10,,-,"reports, DOC-11"
+Nurgaly,12,DIP-43a,"Usability sessions, final fixes (ML)",4,6,10,6.3,1.0,10,10,DIP-37,NFR-13,session notes
+Ulan,1,DIP-4b,"Interviews INT-01, INT-03, INT-05",3,5,8,5.2,0.8,4,5,,H1-H5,anonymised notes
+Ulan,2,DIP-30,Database schema and migration,3,5,8,5.2,0.8,4,4,,"FR-05, FR-08",Alembic 0001
+Ulan,3,DIP-31,"API skeleton, errors, /analyze, /health",6,9,14,9.3,1.3,4,5,DIP-30,"FR-01, FR-04, FR-18","TC-INT-01, 02, 16"
+Ulan,4,DIP-22c,Second annotator (100 + 450 texts),3,4,6,4.2,0.5,4,6,DIP-20,MLR-02,double labels
+Ulan,5,DIP-32,Batch upload and file parser,5,7,12,7.5,1.2,5,5,DIP-31,FR-05,"TC-INT-03, 04"
+Ulan,6,DIP-33,"Celery worker, states, retries",7,11,19,11.7,2.0,6,6,DIP-32,"FR-07, NFR-05","TC-INT-05, 09"
+Ulan,7,DIP-34,Results and statistics endpoints,4,6,10,6.3,1.0,7,7,DIP-33,"FR-08, FR-09","TC-INT-06, 07"
+Ulan,8,DIP-35,API keys and login,4,6,10,6.3,1.0,8,8,DIP-31,"FR-14, FR-15","TC-INT-12, 13"
+Ulan,9,DIP-37,"Web UI: upload, progress, dashboard, table",12,16,27,17.2,2.5,7,9,DIP-34,"FR-11, NFR-14",TC-E2E-01
+Ulan,10,DIP-38,CSV export,1,2,4,2.2,0.5,9,9,DIP-34,FR-12,TC-INT-10
+Ulan,11,DIP-39,"Docker Compose, Nginx, CI",4,6,10,6.3,1.0,9,9,DIP-33,"NFR-07, NFR-10-12",clean-host start
+Ulan,12,DIP-40,"Load tests, fixes",3,5,9,5.3,1.0,10,10,"DIP-26,DIP-39",NFR-01-03,"TC-LOAD-01, 02"
+Ulan,13,DIP-43b,"Usability sessions, release",3,4,7,4.3,0.7,10,10,DIP-37,NFR-13,"SUS, tag"
+Ulan,14,DIP-47b,"Course reports, board, supervisor log",4,6,9,6.2,0.8,4,10,,-,"reports, DOC-11"

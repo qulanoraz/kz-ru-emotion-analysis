@@ -1,0 +1,17 @@
+skinparam dpi 220
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam shadowing false
+skinparam roundCorner 6
+skinparam ArrowColor #44546A
+skinparam ArrowFontSize 10
+skinparam RectangleBackgroundColor #EAF1FB
+skinparam RectangleBorderColor #2E5395
+skinparam DatabaseBackgroundColor #FFF7E0
+skinparam DatabaseBorderColor #B08900
+skinparam QueueBackgroundColor #FFF7E0
+skinparam QueueBorderColor #B08900
+skinparam ComponentBackgroundColor #EAF1FB
+skinparam ComponentBorderColor #2E5395
+skinparam nodesep 25
+skinparam ranksep 30

@@ -123,7 +123,7 @@ Detailed analysis and full citations are given in DOC-03 (literature) and DOC-04
 
 | # | Statement | Status | Evidence / planned citation |
 |---|---|---|---|
-| D1 | Kazakhstan is a bilingual environment: Kazakh is the state language, Russian is officially used and widely spoken | [V] | Constitution of the Republic of Kazakhstan (Art. 7) |
+| D1 | Kazakhstan is a bilingual environment: Kazakh is the state language, Russian is officially used and widely spoken | [V] | Constitution of the Republic of Kazakhstan of 15.03.2026, Art. 9 (Art. 7 of the previous Constitution) |
 | D2 | Kazakh is an agglutinative Turkic language, which complicates word-level NLP | [V] | Linguistic literature; cited in DOC-03 |
 | D3 | Public datasets for Kazakh sentiment exist mainly at polarity level (e.g., KazSAnDRA, ISSAI, 2024) | [V] | S15 (Yeshpanov & Varol, 2024), DOC-03 §3.3.3 |
 | D4 | Emotion-labelled datasets exist for Russian (e.g., CEDR, Sboev et al., 2021) | [V] | S12 (Sboev et al., 2021), DOC-03 §3.3.3 |

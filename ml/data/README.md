@@ -4,8 +4,9 @@ Raw, interim and processed data are **not committed** (see `.gitignore`). This f
 
 | Source | Content | Licence | Use | Status |
 |---|---|---|---|---|
-| KazSAnDRA (ISSAI, Yeshpanov & Varol, 2024) | 180,064 Kazakh reviews with 1–5 ratings | CC BY 4.0 | Pool of Kazakh texts for emotion re-annotation; polarity as sanity check | Planned (DIP-20) |
+| KazSAnDRA (ISSAI, Yeshpanov & Varol, 2024) | 180,064 Kazakh reviews with 1–5 ratings | CC BY 4.0 | Pool of Kazakh texts for emotion re-annotation; polarity as sanity check; word list `ml-service/app/resources/kk_folded_freq.json` is derived from its training split | Used in PoC; annotation planned (DIP-20) |
 | CEDR (Sboev et al., 2021) | 9,410 Russian sentences, 5 emotions + no emotion | See dataset card | Russian emotion training data; `no emotion` → `neutral` | Planned (DIP-20) |
+| `wordfreq` package | Russian word frequencies | Code Apache-2.0, data CC BY-SA 4.0 | Language identifier (runtime dependency, not copied) | Used in PoC |
 | Own public sample | Public reviews / comments (app stores, review services) in kk / ru / mixed | Public content; anonymised | Evidence (DIP-06) and annotation (DIP-22) | In progress |
 
 ## Anonymisation (before annotation)

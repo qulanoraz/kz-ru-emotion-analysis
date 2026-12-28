@@ -1,6 +1,6 @@
 # 6. Requirements Specification
 
-**Document ID:** DOC-06 · **Version:** 1.0 (draft for pre-defense-1) · **Date:** 20.10.2026
+**Document ID:** DOC-06 · **Version:** 1.1 (Capstone PA2) · **Date:** 27.12.2026
 **YouTrack:** DIP-9 · **Owner:** Ulan Orazbek (lead), Nurgaly Ashkenov (ML requirements) · **Reviewer:** K. Tanyrbergenova
 **Related:** DOC-01 (objectives O1–O10), DOC-02 (hypotheses H1–H7), DOC-05 (decision drivers), DOC-07 (architecture), DOC-09 (test cases)
 
@@ -71,6 +71,7 @@ This document specifies **what** the system must do (functional requirements, FR
 | FR-20 | Multi-label emotion output | Won't (stretch goal) | S7, S10 | — |
 | FR-21 | Real-time ingestion from social networks | Won't | Out of scope, DOC-01 §1.8 | — |
 | FR-22 | Aspect-based emotion per product feature | Won't | Out of scope | — |
+| FR-23 | Handle Kazakh typed without Kazakh-specific letters | Must | PA1 data analysis: 19.2 % of 175,158 reviews | O4 |
 
 ## 6.3 Functional requirements — detailed specification with acceptance criteria
 
@@ -243,6 +244,14 @@ Polarity is derived from the emotion label by a fixed, documented mapping:
 | AC-19.1 | An analyst can change the label of an item; the original prediction and the correction are both stored with user ID and timestamp. |
 | AC-19.2 | Corrections can be exported as a CSV usable as additional training data (MLR-01). |
 
+### FR-23 Kazakh typed without Kazakh letters — **Must**
+
+| AC | Criterion |
+|---|---|
+| AC-23.1 | Both spellings of a word ("қызмет", "кызмет") have the same folded form (unit test TC-UNIT-09). |
+| AC-23.2 | A Kazakh text without Kazakh-specific letters is tagged `kk`, not `ru`; accuracy on ≥ 100 such labelled texts is ≥ 90 % (TC-ML-07). |
+| AC-23.3 | Model quality on these texts is reported as a separate slice in the evaluation report (TC-ML-05). |
+
 ## 6.4 Requirements for the ML pipeline (MLR)
 
 | ID | Requirement | Priority | Acceptance criteria |
@@ -279,6 +288,7 @@ Measured on the **reference server** (§6.1.1) unless stated otherwise. Performa
 | NFR-15 | Observability | Logging and metrics | Should | Structured JSON logs with request ID; per-endpoint latency and error counters exposed at `/metrics`. |
 | NFR-16 | Robustness | Informal text | Must | Model quality on the *informal* subset of the test set (slang, transliteration, typos — tagged during annotation) is reported separately; Macro-F1 drop vs. formal subset is documented (H7). |
 | NFR-17 | Ethics / transparency | Model card | Must | A model card states intended use, label set, training data, per-slice metrics, known limitations (sarcasm, surprise mapping, domain shift). |
+| NFR-18 | Ethics / transparency | AI notice | Must | Every screen and export with predictions states that labels are produced automatically by an AI model and may be wrong; every API answer contains `model_version` (TC-INT-01, TC-USE-01). |
 
 ## 6.6 Constraints and assumptions
 
@@ -315,6 +325,7 @@ Test IDs are defined in DOC-09; DIP tasks are defined in DOC-10. The matrix is t
 | FR-17 | — | O7 | Auth Module (admin endpoints), Web UI admin pages | api_key, app_user | TC-INT-15 | DIP-35 |
 | FR-18 | DD5 | O10 | API Gateway, Inference API, Model Loader | model_version | TC-INT-16 | DIP-26, DIP-31 |
 | FR-19 | — | O3 | Results & Statistics Service, Web UI | label_feedback | TC-INT-17 | DIP-41 |
+| FR-23 | PA1 §2.2 | O4 | ML inference service (Preprocessor, Language Identifier) | prediction.language | TC-UNIT-09, TC-ML-07 | DIP-21, DIP-26 |
 | MLR-01…08 | S4, S12, S15 | O3–O5 | Training pipeline (offline, DOC-07 §7.11) | model_version | TC-ML-01…TC-ML-08 | DIP-20…DIP-25 |
 | NFR-01…05 | DD2, DD8 | O10 | Whole system | — | TC-LOAD-01…03, TC-INT-09 | DIP-40 |
 | NFR-07…12 | C7, DD5 | O10 | Deployment, CI | — | TC-SEC-01, TC-CI-01 | DIP-39 |
@@ -329,3 +340,4 @@ Test IDs are defined in DOC-09; DIP tasks are defined in DOC-10. The matrix is t
 | Version | Date | Change | Reason |
 |---|---|---|---|
 | 1.0 | 20.10.2026 | Initial specification | Pre-defense-1 |
+| 1.1 | 27.12.2026 | Added FR-23 (spelling without Kazakh letters) and NFR-18 (AI notice). NFR-01 and NFR-02 unchanged: feasibility supported by PoC experiment E3 | PA1 data analysis, DOC-12, ADR-05 |
