@@ -1,0 +1,62 @@
+@startuml V5-er
+' PA2 view V5 — core entities (overview of D6)
+!include style.iuml
+hide circle
+skinparam classBackgroundColor #FFF7E0
+skinparam classBorderColor #B08900
+entity app_user {
+ * id
+ --
+ email
+ role
+}
+entity api_key {
+ * id
+ --
+ key_hash
+ revoked_at
+}
+entity batch {
+ * id
+ --
+ status
+ total_count
+ processed_count
+ expires_at
+}
+entity batch_item {
+ * id
+ --
+ row_number
+ text
+ item_date
+}
+entity prediction {
+ * id
+ --
+ item_id (unique)
+ emotion
+ polarity
+ language
+ probabilities
+ confidence
+}
+entity batch_stats {
+ * batch_id
+ --
+ by_emotion
+ by_language
+}
+entity model_version {
+ * id
+ --
+ version
+ metrics
+}
+app_user ||--o{ api_key
+app_user ||-right-o{ batch
+batch ||-right-o{ batch_item
+batch ||--o| batch_stats
+batch_item ||-right-o| prediction
+prediction }o-up-|| model_version
+@enduml

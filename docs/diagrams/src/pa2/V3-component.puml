@@ -1,0 +1,39 @@
+@startuml V3-component
+' PA2 view V3 — components (overview of D3/D4; names as in DOC-07 §7.6)
+!include style.iuml
+skinparam ranksep 22
+rectangle "Web UI (React)" as W
+rectangle "External system" as X #EEEEEE
+rectangle "Backend API (FastAPI)" as API #FFFFFF {
+  component "API Gateway\n+ Auth Module" as GW
+  component "Analysis Service\n+ ML Client" as AN
+  component "Batch Service" as BS
+  component "Results & Statistics\n+ Report Service" as RS
+}
+rectangle "Batch worker (Celery)" as WK #FFFFFF {
+  component "Batch Processing Task\n+ File Parser" as T
+  component "Aggregator" as AG
+}
+rectangle "ML inference service (PoC exists)" as ML #E8F5E9 {
+  component "Inference API" as IA #C8E6C9
+  component "Preprocessor +\nLanguage Identifier" as PR #C8E6C9
+  component "Emotion Classifier\n(stub -> XLM-R INT8)" as EC #FFE0B2
+}
+queue "Redis" as Q
+database "PostgreSQL" as DB
+W --> GW
+X --> GW : API key
+GW --> AN
+GW --> BS
+GW --> RS
+BS --> Q
+Q --> T
+AN --> IA : POST /predict
+T --> IA : chunks of 64
+IA -right-> PR
+PR -right-> EC
+T -right-> AG
+T --> DB
+AG --> DB
+RS --> DB
+@enduml

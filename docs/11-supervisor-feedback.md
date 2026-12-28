@@ -75,6 +75,7 @@ These questions are sent with the review packages so that the review focuses on 
 | Q7 | Are the performance targets (p95 ≤ 1 s; 10,000 texts ≤ 15 min on CPU) reasonable for evaluation, given that they are estimates? | Keep; relax; measure first | Keep as estimates, re-baseline after DIP-26 | NFR-01, NFR-02 | SFB-02 |
 | Q8 | Which diagram notation does the committee expect (C4 + UML in PlantUML is used)? | PlantUML; Mermaid; both | PlantUML (sources + exports) | DOC-07 | SFB-02 |
 | Q9 | How should authorship of the thesis chapters be divided and presented? | Separate chapters per person; joint chapters with marked sections | Joint intro/analysis; ML chapters by Nurgaly; system chapters by Ulan | DIP-45 | SFB-03 |
+| Q10 | Is the list of national requirements in DOC-12 §12.5 complete, and is the preliminary "minimal risk" self-assessment under the AI law acceptable? | Confirm; add acts; ask the university lawyer | Confirm with corrections | DOC-12, NFR-17, NFR-18 | Next session |
 
 ## 11.6 Review checklist sent with each package
 

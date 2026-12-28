@@ -15,8 +15,8 @@ jobs:
         with:
           python-version: "3.11"
       - name: Install tools
-        run: pip install pytest pyyaml jsonschema ruff
+        run: pip install pyyaml jsonschema ruff -r ml-service/requirements-poc.txt
       - name: Lint Python scripts and tests
-        run: ruff check scripts tests --select F
-      - name: Tests (contract, traceability, backlog)
+        run: ruff check scripts tests ml-service ml --select F
+      - name: Tests (contract, traceability, backlog, proof of concept)
         run: pytest -q

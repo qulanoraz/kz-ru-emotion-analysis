@@ -1,0 +1,24 @@
+@startuml V6-deployment
+' PA2 view V6 — deployment (overview of D9)
+!include style.iuml
+left to right direction
+node "User browser / CRM" as U #EEEEEE
+node "Linux host, 4 vCPU, 16 GB RAM, Docker Compose" as H #FFFFFF {
+  node "nginx\n:443" as N
+  node "backend\n:8000" as B
+  node "worker" as W
+  node "ml-service\n:8001 (internal)" as M
+  database "postgres" as P
+  queue "redis" as R
+  database "models\n(read-only volume)" as V
+}
+U --> N : HTTPS
+N --> B
+B --> M
+B --> P
+B --> R
+R --> W
+W --> M
+W --> P
+M --> V
+@enduml

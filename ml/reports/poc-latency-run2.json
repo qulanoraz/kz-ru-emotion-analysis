@@ -1,0 +1,60 @@
+{
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+  "threads": 2,
+  "weights": "random (latency only)",
+  "parameters_m": 278.0,
+  "results": {
+    "PyTorch FP32": {
+      "typical text, 1x16": {
+        "p50_ms": 36.6,
+        "p95_ms": 38.2,
+        "items_per_s": 27.3
+      },
+      "500 chars, 1x160": {
+        "p50_ms": 118.9,
+        "p95_ms": 129.6,
+        "items_per_s": 8.4
+      },
+      "batch chunk, 64x32": {
+        "p50_ms": 1274.9,
+        "p95_ms": 1712.1,
+        "items_per_s": 50.2
+      }
+    },
+    "ONNX FP32": {
+      "typical text, 1x16": {
+        "p50_ms": 44.8,
+        "p95_ms": 47.1,
+        "items_per_s": 22.3
+      },
+      "500 chars, 1x160": {
+        "p50_ms": 226.4,
+        "p95_ms": 235.8,
+        "items_per_s": 4.4
+      },
+      "batch chunk, 64x32": {
+        "p50_ms": 3175.0,
+        "p95_ms": 3656.7,
+        "items_per_s": 20.2
+      }
+    },
+    "ONNX INT8": {
+      "typical text, 1x16": {
+        "p50_ms": 10.0,
+        "p95_ms": 10.5,
+        "items_per_s": 99.6
+      },
+      "500 chars, 1x160": {
+        "p50_ms": 57.0,
+        "p95_ms": 61.8,
+        "items_per_s": 17.6
+      },
+      "batch chunk, 64x32": {
+        "p50_ms": 682.8,
+        "p95_ms": 769.8,
+        "items_per_s": 93.7
+      }
+    }
+  },
+  "note": "second run on the same shared cloud machine"
+}

@@ -25,6 +25,8 @@ All diagrams are kept as **editable text sources** in [`docs/diagrams/src/`](dia
 | D9 | Deployment | `09-deployment.puml` | §7.10 |
 | D10 | Offline ML pipeline | `10-ml-pipeline.puml` | §7.11 |
 
+Compact print versions of the main views for the Capstone report (V1–V6) are in `docs/diagrams/src/pa2/`; they use the same names and show fewer details.
+
 ## 7.2 Architectural drivers and style
 
 ### 7.2.1 Drivers
@@ -280,6 +282,7 @@ This table is the architectural answer to *"are requirements, components, data a
 | FR-16 | Should | UC-08 | Batch Service, Scheduler | batch.expires_at | D5 | ✔ |
 | FR-17 | Should | UC-10, UC-11, UC-12 | Auth Module (admin endpoints) | api_key, app_user | — | ✔ |
 | FR-18 | Must | UC-12, UC-16 | API Gateway, Inference API, Model Loader | model_version | — | ✔ |
+| FR-23 | Must | UC-01, UC-13, UC-14 | Preprocessor, Language Identifier | prediction.language | D7, D8 | ✔ PoC |
 | FR-19 | Could | UC-09 | Results & Statistics Service | label_feedback | — | ✔ |
 | MLR-01…08 | Must | UC-15, UC-16 | Offline ML pipeline, Model Loader | model_version | D10 | ✔ |
 | NFR-01 | Must | UC-01, UC-13 | Synchronous path (§7.9.1) | — | D7 | ✔ budget §7.9.1 |
@@ -292,11 +295,13 @@ This table is the architectural answer to *"are requirements, components, data a
 
 | ID | Decision / issue | Status | Link |
 |---|---|---|---|
-| ADR-01 | Three runtime services instead of a monolith or fine-grained microservices | Proposed | §7.2.2, DOC-05 TD-3 |
-| ADR-02 | Synchronous single-text path; asynchronous batch path via Celery/Redis | Proposed | DOC-05 TD-3 |
+| ADR-01 | Three runtime services instead of a monolith or fine-grained microservices | Accepted by the team, `docs/adr/` | §7.2.2, DOC-05 TD-3 |
+| ADR-02 | Synchronous single-text path; asynchronous batch path via Celery/Redis | Accepted by the team, `docs/adr/` | DOC-05 TD-3 |
 | ADR-03 | Pre-aggregated `batch_stats` instead of on-the-fly aggregation | Proposed | §7.8, NFR-03 |
 | ADR-04 | Training pipeline outside the runtime system; integration only via model artefacts | Proposed | §7.11 |
-| RISK-A1 | CPU inference of XLM-R-base may exceed the 800 ms budget | Open — measure in DIP-26 | Mitigation: ONNX + INT8, distillation |
+| ADR-05 | XLM-R-base served as ONNX INT8 on CPU | Proposed, accuracy check pending | `docs/adr/`, NFR-01 |
+| ADR-06 | Kazakh letter folding only for lookup and features; model receives the original text | Proposed | `docs/adr/`, FR-23 |
+| RISK-A1 | CPU inference of XLM-R-base may exceed the 800 ms budget | Reduced: PoC measured p95 130–226 ms (FP32) and 62–63 ms (INT8) for 160 tokens on 2 threads | Mitigation: ONNX + INT8, distillation |
 | RISK-A2 | Token-level language identification for short mixed texts may be unreliable | Open — measure TC-ML-07 | Mitigation: character n-gram classifier + Kazakh-letter heuristic |
 | Q-1 | Is PDF export required by interviewed users or is CSV enough? | Open — interviews INT-01…05 | FR-12 priority |
 | Q-2 | Should multi-label output be exposed via API even if UI shows one label? | Deferred to pre-defense-2 | FR-20 |

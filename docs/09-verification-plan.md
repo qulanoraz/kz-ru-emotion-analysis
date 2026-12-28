@@ -56,6 +56,7 @@ Every test below has an ID that appears in the traceability matrix of DOC-06 §6
 | TC-UNIT-06 | FR-05, FR-06 (AC-05.4, AC-06.2, AC-06.3) | File Parser: auto-detect text column (`review`, `отзыв`, `пікір`), date formats, empty and long rows | Correct column; dates parsed or counted invalid; counters correct |
 | TC-UNIT-07 | FR-07 (AC-07.2) | Batch state machine: every pair (from, to) | Only transitions of DOC-07 §7.7 allowed; others raise `InvalidStateTransition` |
 | TC-UNIT-08 | FR-14 (AC-14.2, AC-14.4) | Key hashing and verification; token-bucket limiter | Plain key never stored; 61st request in a minute rejected |
+| TC-UNIT-09 | FR-23 (AC-23.1), NFR-09 | Folding of both spellings; masking of phone, e-mail, URL | Same folded form; contacts replaced by placeholders |
 
 ### 9.3.2 Integration tests
 
@@ -193,6 +194,16 @@ If TC-LOAD-01 or -02 fails, the mitigation sequence from DOC-07 §7.9.1 is appli
 **Defect handling.** Every failed test produces a YouTrack issue of type *Bug* linked to the requirement ID and the test ID; severity *Critical* (Must AC fails) blocks the milestone.
 
 **Test report.** Generated per milestone into `docs/reports/test-report-<milestone>.md`: summary per level, list of AC with pass / fail, coverage, load-test charts, ML tables, open defects.
+
+### 9.7.1 Status after the proof of concept (27.12.2026)
+
+| Tests | Status |
+|---|---|
+| TC-UNIT-01, -02, -03, -05, -09 | Implemented in `ml-service/tests/`, passing against the stub classifier |
+| TC-UNIT-04 | Implemented for the internal `/predict` contract; public API error codes follow with DIP-31 |
+| TC-ML-01, -03 | Implemented for the PoC experiment code (`ml/tests/`); repeated for the real corpus |
+| TC-ML-07 | Not passed yet: 47 of 54 guideline examples (kk 18/18, ru 16/18, mixed 13/18) |
+| Other tests | Not implemented yet |
 
 ## 9.8 Coverage check
 

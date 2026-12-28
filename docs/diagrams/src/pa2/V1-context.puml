@@ -1,0 +1,14 @@
+@startuml V1-context
+' PA2 view V1 — system context (overview of D1)
+!include style.iuml
+left to right direction
+actor "Analyst /\nAdministrator" as A
+actor "ML engineer" as M
+rectangle "CRM / helpdesk\n(external system)" as E #EEEEEE
+rectangle "**KZ-RU Emotion**\n**Analysis Platform**\nkk / ru / mixed text ->\nemotion, polarity, language" as S #CFE0F7
+rectangle "Public datasets, XLM-R\n(training time only)" as D #EEEEEE
+A --> S : files, dashboard\nHTTPS
+E --> S : REST + API key
+S <-- M : model version
+M <-- D : corpora, weights
+@enduml

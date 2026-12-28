@@ -1,0 +1,25 @@
+@startuml V2-use-case
+' PA2 view V2 — use cases of the MVP (overview of D2, same UC numbers)
+!include style.iuml
+left to right direction
+skinparam usecaseBackgroundColor #EAF1FB
+skinparam usecaseBorderColor #2E5395
+actor Analyst as A
+actor "External\nsystem" as E
+rectangle "MVP" #FFFFFF {
+  usecase "UC-01 Analyse one text" as U1
+  usecase "UC-02 Upload batch file" as U2
+  usecase "UC-04 Monitor progress" as U4
+  usecase "UC-05 View dashboard" as U5
+  usecase "UC-06 Filter results" as U6
+  usecase "UC-07 Export CSV" as U7
+  usecase "UC-13/14 Analyse via API" as U13
+}
+A --> U1
+A --> U2
+A --> U5
+U2 ..> U4 : <<include>>
+U5 <.. U6 : <<extend>>
+U5 <.. U7 : <<extend>>
+E --> U13
+@enduml
