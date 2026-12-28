@@ -1,0 +1,39 @@
+{
+ "n": 54,
+ "note": "constructed examples, sanity check only",
+ "majority_accuracy": 0.167,
+ "stub": {
+  "correct": 43,
+  "macro_f1": 0.81,
+  "correct_by_language": {
+   "kk": 14,
+   "ru": 14,
+   "mixed": 15
+  },
+  "correct_by_label": {
+   "joy": 7,
+   "sadness": 6,
+   "anger": 7,
+   "fear": 8,
+   "surprise": 6,
+   "neutral": 9
+  }
+ },
+ "hybrid": {
+  "correct": 44,
+  "macro_f1": 0.822,
+  "correct_by_language": {
+   "kk": 17,
+   "ru": 14,
+   "mixed": 13
+  },
+  "correct_by_label": {
+   "joy": 8,
+   "sadness": 8,
+   "anger": 7,
+   "fear": 8,
+   "surprise": 6,
+   "neutral": 7
+  }
+ }
+}

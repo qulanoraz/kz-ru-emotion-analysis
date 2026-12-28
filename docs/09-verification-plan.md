@@ -195,15 +195,18 @@ If TC-LOAD-01 or -02 fails, the mitigation sequence from DOC-07 §7.9.1 is appli
 
 **Test report.** Generated per milestone into `docs/reports/test-report-<milestone>.md`: summary per level, list of AC with pass / fail, coverage, load-test charts, ML tables, open defects.
 
-### 9.7.1 Status after the proof of concept (27.12.2026)
+### 9.7.1 Status at the midterm prototype (28.12.2026)
 
 | Tests | Status |
 |---|---|
-| TC-UNIT-01, -02, -03, -05, -09 | Implemented in `ml-service/tests/`, passing against the stub classifier |
-| TC-UNIT-04 | Implemented for the internal `/predict` contract; public API error codes follow with DIP-31 |
-| TC-ML-01, -03 | Implemented for the PoC experiment code (`ml/tests/`); repeated for the real corpus |
-| TC-ML-07 | Not passed yet: 47 of 54 guideline examples (kk 18/18, ru 16/18, mixed 13/18) |
-| Other tests | Not implemented yet |
+| TC-UNIT-01…05, -09 | Passing (`ml-service/tests`, `backend/tests`) |
+| TC-UNIT-06 | Partly: text column only |
+| TC-INT-04, -05, -07 | Passing on SQLite with the keyword stub |
+| TC-INT-01, -06 | Partly: no `analysis_log`, no `min_confidence` filter, no second user |
+| TC-INT-03 | Partly: CSV and TXT, no XLSX |
+| TC-INT-16 | Partly: no broker in the prototype |
+| TC-ML-07 | Not passed: 47 of 54 guideline examples (kk 18/18, ru 16/18, mixed 13/18) |
+| Other TC-UNIT, TC-INT, TC-LOAD, TC-E2E, TC-SEC, TC-USE | Not implemented yet (retries, keys, export, retention, login, load) |
 
 ## 9.8 Coverage check
 

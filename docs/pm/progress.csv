@@ -1,0 +1,13 @@
+Activity,Owner,Budget h,Start week,End week,Done % W2,Done % W3,Evidence
+Evidence (interviews and data analysis),Nurgaly,15,1,3,50,50,M2-results.md; interviews INT-02 and INT-04 not held
+Guidelines and annotation,Nurgaly,40,2,6,5,5,guidelines v0; no annotated text yet
+Preprocessing and language identification,Nurgaly,15,3,5,0,55,normalizer.py and langid.py; mixed texts below AC-02.3
+"Baselines, fine-tuning, evaluation",Nurgaly,45,4,8,0,20,PoC experiments E1-E3; weak-kk-0.1.0; no XLM-R yet
+Inference service and its tests,Nurgaly,15,2,7,0,65,/predict /model /health with first learned model; no INT8 XLM-R
+"Reports, model card, course documents",Nurgaly,20,1,10,20,45,PA1 PA2 MTR reports
+"Evidence (interviews, comparisons)",Ulan,15,1,3,50,50,comparisons in PA1; interviews INT-01 INT-03 INT-05 not held
+REST API (single and batch),Ulan,40,2,7,0,40,"6 endpoints: analyze, health, upload, batch, items, stats; no keys, login, list, delete, export"
+Database and migrations,Ulan,15,3,5,0,30,"4 tables on SQLite; no PostgreSQL, users or migrations"
+Async pipeline (Celery / Redis),Ulan,20,2,7,0,20,"background thread with progress; no Celery, Redis, retries or recovery"
+Dashboard and export,Ulan,30,5,9,0,30,"upload, dashboard, filter, table; no export and no trend chart"
+"Deployment, tests, CI, course documents",Ulan,30,1,10,10,20,68 tests in CI; one-command local start; no Docker images

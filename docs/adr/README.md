@@ -8,5 +8,6 @@
 | ADR-04 | Training pipeline outside the runtime system (DOC-07 §7.11) | Accepted by the team |
 | [ADR-05](ADR-05-int8-onnx-inference.md) | XLM-R-base served as ONNX INT8 on CPU | Proposed, accuracy check pending |
 | [ADR-06](ADR-06-folding-as-feature.md) | Letter folding only for lookup and features | Proposed, pilot pending |
+| [ADR-07](ADR-07-weak-labels.md) | First learned model from emoji labels + rules | Proposed, temporary |
 
 Technology choices with weighted matrices are in DOC-05. A decision is changed by a new ADR that replaces the old one.

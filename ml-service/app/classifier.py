@@ -6,7 +6,9 @@ before the corpus and XLM-R exist. The real model replaces it behind the same ``
 import math
 from typing import Protocol
 
+from .langid import identify
 from .normalizer import fold
+from .weak_model import WeakKazakhModel
 
 LABELS = ("joy", "sadness", "anger", "fear", "surprise", "neutral")
 POLARITY = {"joy": "positive", "sadness": "negative", "anger": "negative", "fear": "negative",
@@ -49,3 +51,38 @@ class KeywordStub:
             logits[LABELS.index("neutral")] = 1.0
             out.append(dict(zip(LABELS, softmax(logits))))
         return out
+
+
+class HybridV01(KeywordStub):
+    """First learned version: keyword rules + weakly supervised Kazakh model (joy / anger / sadness).
+
+    The learned part is used only for texts with Kazakh and only when it is confident. Threshold and
+    weight were fixed before evaluation and are not tuned. Russian, fear, surprise and neutral still
+    depend on rules. To be replaced by fine-tuned XLM-R (DIP-28).
+    """
+    THRESHOLD = 0.6
+    WEIGHT = 2.5
+    info = {"base_model": "TF-IDF char n-grams + logistic regression, keyword rules", "trained_at": "2026-12-27T00:00:00Z",
+            "metrics": {"note": "Weak labels (emoji), 3 emotions, Kazakh reviews only: Macro-F1 0.62 for the whole "
+                                "classifier, see ml/reports/weak-model.json. Not the evaluation of MLR-06."}}
+
+    def __init__(self):
+        self.model = WeakKazakhModel()
+        self.version = f"hybrid-0.1.0+{self.model.version}"
+
+    def predict(self, texts: list[str]) -> list[dict[str, float]]:
+        out = super().predict(texts)
+        for i, text in enumerate(texts):
+            learned = self.model.probabilities(text) if identify(text) != "ru" else None
+            if not learned:
+                continue
+            label = max(learned, key=learned.get)
+            if learned[label] >= self.THRESHOLD:
+                logits = [math.log(out[i][name]) for name in LABELS]
+                logits[LABELS.index(label)] += self.WEIGHT * learned[label]
+                out[i] = dict(zip(LABELS, softmax(logits)))
+        return out
+
+
+def load_classifier(name: str) -> EmotionClassifier:
+    return {"stub": KeywordStub, "hybrid": HybridV01}[name]()

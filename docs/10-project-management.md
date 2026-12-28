@@ -320,6 +320,7 @@ The submission deadline set by the supervisor is **22.10.2026**, so the plan was
 | 1.0 | 20.10.2026 | Initial backlog (46 issues), roadmap, risk register, commit plan for pre-defense-1 |
 | 1.1 | 22.10.2026 | Submission moved to 22.10 by the supervisor (SFB-01.2); task IDs aligned with YouTrack (DIP-1 instead of DIP-01); real start dates and states at submission; actual PR sequence (§10.9.3) |
 | 1.2 | 27.12.2026 | Capstone plan for Weeks 4–10 with PERT estimates and a quantitative risk register (§10.12); issue DIP-47 added |
+| 1.3 | 28.12.2026 | Midterm progress, risk changes (§10.13); issue DIP-48 added |
 
 ## 10.12 Capstone plan and risk register (PA2, 27.12.2026)
 
@@ -381,3 +382,44 @@ Probability 1–5 corresponds to 5 / 15 / 35 / 60 / 85 %. Cost = lost hours × 2
 | R7 | Technical | CPU latency of XLM-R breaks NFR-01 / NFR-02 | 1 | 3 | 3 | 25,000 | 1,250 | Nurgaly | Mitigated by PoC | INT8 export (ADR-05); check accuracy loss ≤ 0.01 Macro-F1; fallback distilled model | p95 > 800 ms |
 
 **Expected cost of all risks:** 153,666 KZT, of which direct money about 20,541 KZT.
+
+## 10.13 Midterm progress (after Week 3, 28.12.2026)
+
+Source: `docs/pm/progress.csv`, calculated by `scripts/progress.py`. Baseline is the effort budget of PA1 (300 h, 10 weeks). Actual hours of Weeks 1–3 were not tracked; both members estimated them from memory (`docs/pm/actual-hours.csv`).
+
+![Burndown](pm/burndown.png)
+
+| Activity | Owner | Budget, h | Done | EV, h | PV, h | SV, h | Evidence |
+|---|---|---|---|---|---|---|---|
+| Evidence (interviews and data analysis) | Nurgaly | 15 | 50 % | 7.5 | 15.0 | -7.5 | M2-results.md; interviews INT-02 and INT-04 not held |
+| Guidelines and annotation | Nurgaly | 40 | 5 % | 2.0 | 16.0 | -14.0 | guidelines v0; no annotated text yet |
+| Preprocessing and language identification | Nurgaly | 15 | 55 % | 8.2 | 5.0 | +3.2 | normalizer.py and langid.py; mixed texts below AC-02.3 |
+| Baselines, fine-tuning, evaluation | Nurgaly | 45 | 20 % | 9.0 | 0.0 | +9.0 | PoC experiments E1-E3; weak-kk-0.1.0; no XLM-R yet |
+| Inference service and its tests | Nurgaly | 15 | 65 % | 9.8 | 5.0 | +4.8 | /predict /model /health with first learned model; no INT8 XLM-R |
+| Reports, model card, course documents | Nurgaly | 20 | 45 % | 9.0 | 6.0 | +3.0 | PA1 PA2 MTR reports |
+| Evidence (interviews, comparisons) | Ulan | 15 | 50 % | 7.5 | 15.0 | -7.5 | comparisons in PA1; interviews INT-01 INT-03 INT-05 not held |
+| REST API (single and batch) | Ulan | 40 | 40 % | 16.0 | 13.3 | +2.7 | 6 endpoints: analyze, health, upload, batch, items, stats; no keys, login, list, delete, export |
+| Database and migrations | Ulan | 15 | 30 % | 4.5 | 5.0 | -0.5 | 4 tables on SQLite; no PostgreSQL, users or migrations |
+| Async pipeline (Celery / Redis) | Ulan | 20 | 20 % | 4.0 | 6.7 | -2.7 | background thread with progress; no Celery, Redis, retries or recovery |
+| Dashboard and export | Ulan | 30 | 30 % | 9.0 | 0.0 | +9.0 | upload, dashboard, filter, table; no export and no trend chart |
+| Deployment, tests, CI, course documents | Ulan | 30 | 20 % | 6.0 | 9.0 | -3.0 | 68 tests in CI; one-command local start; no Docker images |
+| **Total** | | **300** | **31 %** | **92.5** | **96.0** | **-3.5** | SPI 0.96 |
+
+| Cost, h | Total | Nurgaly | Ulan |
+|---|---|---|---|
+| Actual cost (AC) | 58.5 | 26.5 | 32.0 |
+| Cost variance (CV = EV − AC) | +34.0 | +19.0 | +15.0 |
+
+CV is positive mainly because most code was written with AI help and some documents existed before the course. It is not used for a forecast.
+
+### 10.13.1 Changes in the risk register
+
+The current register is `docs/pm/risk-register.csv`; the table in §10.12.2 shows the state of PA2.
+
+| Risk | Change | Reason |
+|---|---|---|
+| R6 Integration | P 2 → 1 | Both services work together; integration tests in CI |
+| R1 Labelled data | unchanged, score 20 | No annotated text yet; annotation is 14 h behind the plan |
+| R5 Interviews | unchanged, score 12 | No interview held; 15 h behind the plan for both members |
+| R19 Explaining AI-assisted code | new, score 12 | Large part of the prototype was written with AI help |
+| R20 First model taken for the final one | new, score 6 | The model learned from weak labels |
