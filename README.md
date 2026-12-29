@@ -12,8 +12,8 @@
 | **Team** | Nurgaly Ashkenov — ML/NLP Engineer · Ulan Orazbek — Backend Developer & System Integrator |
 | **Issue tracker** | YouTrack project `DIP` — https://kz-ru-emotion.youtrack.cloud/projects/DIP |
 | **Repository** | https://github.com/qulanoraz/kz-ru-emotion-analysis |
-| **Current milestone** | Capstone PA2: plan, requirements, design, proof of concept (tag `pa2`) |
-| **Status** | Analysis and design done; proof of concept of the ML service runs with a stub classifier and automated tests; emotion corpus, trained model, backend and UI are not implemented yet |
+| **Current milestone** | Capstone midterm: working core scenario (tag `mtr`) |
+| **Status** | Analysis and design done; the core scenario works end to end: upload, background processing, dashboard, filter. The classifier is a first version (weak labels + rules). Not done: annotated corpus, XLM-R, Celery worker with recovery, PostgreSQL, API keys and login, export, Docker images |
 
 ---
 
@@ -215,12 +215,12 @@ flowchart LR
 
 ### 5.1 What can be run and tested now
 
-**Proof of concept (PA2)** - ML service with normaliser, language ID and a keyword stub:
+**Prototype (midterm)** - Python 3.11+, no Docker needed (tested on Linux, Python 3.13):
 
 ```bash
-pip install -r requirements-dev.txt -r ml-service/requirements-poc.txt
-pytest                                               # all tests, no data download needed
-cd ml-service && uvicorn app.main:app --port 8001    # open http://localhost:8001/docs
+pip install -r requirements-dev.txt -r ml-service/requirements-poc.txt -r backend/requirements.txt
+pytest                          # all tests, no data download needed
+python scripts/run_demo.py      # starts both services and opens the UI; upload demo/reviews_demo.csv
 ```
 
 Experiments E1-E2 (real Kazakh reviews, about 5 min) and E3 (CPU latency of XLM-R-base, needs 8 GB RAM):
@@ -246,6 +246,10 @@ python scripts/build_report.py            # build consolidated PDF of all 11 sec
 ```
 
 The same tests run in GitHub Actions on every pull request (`.github/workflows/ci.yml`).
+
+**First learned model** (needs the KazSAnDRA clone from above): `cd ml && python -m src.training.train_weak`
+
+**Progress figures:** `python scripts/progress.py` (needs matplotlib)
 
 ### 5.2 Target workflow (after implementation tasks DIP-26…DIP-39)
 

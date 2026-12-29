@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KZ-RU Emotion Analysis</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <strong>KZ-RU Emotions</strong>
+  <nav><button data-view="text" class="on" data-i="navText"></button><button data-view="batch" data-i="navBatch"></button></nav>
+  <span id="health"></span><button id="lang">EN</button>
+</header>
+<p class="ai" data-i="ai"></p>
+<main>
+  <section id="text" hidden>
+    <div class="card">
+      <h2 data-i="navText"></h2>
+      <textarea id="input" rows="4" maxlength="2000"></textarea>
+      <div class="row"><button id="analyze" class="primary" data-i="analyze" disabled></button><span id="count" class="muted">0 / 2000</span></div>
+      <div id="samples" class="row"></div>
+    </div>
+    <div id="result" class="card" hidden></div>
+  </section>
+
+  <section id="batch" hidden>
+    <div class="card">
+      <h2 data-i="upload"></h2>
+      <label id="drop"><input id="file" type="file" accept=".csv,.txt"><b data-i="drop"></b><span class="muted" data-i="limits"></span></label>
+    </div>
+    <div id="progress" class="card" hidden></div>
+    <div id="dash" hidden>
+      <div class="card"><div class="row"><h2 id="title"></h2></div>
+        <div id="kpi"></div></div>
+      <div class="grid">
+        <div class="card"><h3 data-i="byEmotion"></h3><div id="emotions"></div></div>
+        <div class="card"><h3 data-i="byLang"></h3><div id="cross"></div></div>
+      </div>
+      <div class="card"><div class="row"><h3 data-i="items"></h3><span id="filters"></span></div>
+        <table><thead><tr><th>#</th><th data-i="colText"></th><th data-i="colLang"></th><th data-i="colEmotion"></th><th data-i="colConf"></th></tr></thead><tbody id="rows"></tbody></table>
+        <div class="row"><button id="prev">←</button><span id="page" class="muted"></span><button id="next">→</button></div></div>
+    </div>
+  </section>
+  <p id="error" role="alert" hidden></p>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
